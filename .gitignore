@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# Environment & Secrets (NEVER commit credentials)
+.env
+.env.*
+!.env.example
+
+# Generated runtime data & caches
+data/projects/
+data/exports/
+data/benchmark_output/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

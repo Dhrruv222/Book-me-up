@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="ivory">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Me Up — Cinematic Illustrated Books</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <!-- Persistent Minimal Top Navigation -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand" id="brand-link">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-name">Book Me Up</span>
+      </a>
+
+      <nav class="step-nav" aria-label="Application pages">
+        <button class="step-pill active" data-page="upload" id="nav-upload" type="button">
+          <span class="step-num">1</span> Upload
+        </button>
+        <span class="step-divider" aria-hidden="true">›</span>
+        <button class="step-pill" data-page="characters" id="nav-characters" type="button" disabled>
+          <span class="step-num">2</span> Characters &amp; Context
+        </button>
+        <span class="step-divider" aria-hidden="true">›</span>
+        <button class="step-pill" data-page="reader" id="nav-reader" type="button" disabled>
+          <span class="step-num">3</span> Illustrated Reader
+        </button>
+      </nav>
+
+      <div class="status-pill" id="mode-pill" title="Active pipeline mode">
+        <span class="status-dot"></span>
+        <span id="mode-pill-text">Loading…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- ================================================================ -->
+    <!-- PAGE 1: UPLOAD                                                   -->
+    <!-- ================================================================ -->
+    <section id="page-upload" class="page active" aria-labelledby="upload-heading">
+      <div class="upload-stage">
+        <p class="eyebrow">Automated Cinematic Book Illustration</p>
+        <h1 id="upload-heading" class="hero-title">
+          Upload a book.<br />
+          <span>Step inside its world.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Every recurring character receives a persistent visual identity before a single scene is
+          painted. Your original text remains untouched — woven seamlessly with cinematic illustrations.
+        </p>
+
+        <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Upload a text-only book">
+          <input
+            type="file"
+            id="file-input"
+            accept=".txt,.md,.markdown,.epub,.pdf"
+            hidden
+          />
+          <div class="dropzone-icon" aria-hidden="true">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              <path d="M12 7v6"></path>
+              <path d="M9.5 9.5 12 7l2.5 2.5"></path>
+            </svg>
+          </div>
+          <p class="dropzone-title" id="dropzone-title">Drop your book here, or click to browse</p>
+          <p class="dropzone-hint">Supports .txt, .md, .epub, and .pdf — illustration begins automatically</p>
+        </div>
+
+        <div class="upload-error" id="upload-error" hidden></div>
+
+        <div class="sample-bar">
+          <span class="sample-label">Want to preview the complete experience instantly?</span>
+          <button type="button" class="btn-ghost" id="btn-try-sample">
+            Illustrate Sample Book — <em>The Lantern of Aethelgard</em>
+          </button>
+        </div>
+
+        <div class="recent-books" id="recent-books" hidden>
+          <h2 class="recent-heading">Recent Illustrated Editions</h2>
+          <div class="recent-grid" id="recent-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PAGE 2: CHARACTERS & CONTEXT                                     -->
+    <!-- ================================================================ -->
+    <section id="page-characters" class="page" aria-labelledby="ctx-book-title" hidden>
+      <div class="context-container">
+        <!-- Book Hero & Live Progress -->
+        <div class="context-hero">
+          <div class="context-meta">
+            <p class="eyebrow">Characters &amp; World Context</p>
+            <h1 id="ctx-book-title" class="book-title">Loading book…</h1>
+            <p id="ctx-book-author" class="book-author"></p>
+          </div>
+          <div class="context-actions">
+            <button type="button" class="btn-primary" id="btn-open-reader">
+              Open Illustrated Reader →
+            </button>
+          </div>
+        </div>
+
+        <!-- Automatic Linear Progress Tracker -->
+        <div class="progress-card" id="progress-card">
+          <div class="progress-header">
+            <div>
+              <span class="progress-stage-badge" id="progress-stage">Analyzing</span>
+              <span class="progress-message" id="progress-message">Reading book narrative…</span>
+            </div>
+            <span class="progress-percent" id="progress-percent">0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+            <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="progress-stats" id="progress-stats">
+            <span id="stat-characters">Characters: 0 / 0</span>
+            <span id="stat-scenes">Illustrations: 0 / 0</span>
+            <span id="stat-cache">Geometry Cache: 0 views</span>
+            <span id="stat-consistency">Consistency: —</span>
+          </div>
+        </div>
+
+        <!-- Spoiler-Safe Overview -->
+        <article class="overview-card">
+          <div class="card-label">Spoiler-Safe Story Overview</div>
+          <p id="ctx-overview" class="overview-text">
+            Nemotron is reading the manuscript to prepare a spoiler-safe introduction…
+          </p>
+        </article>
+
+        <!-- Recurring Characters Gallery -->
+        <div class="section-block">
+          <div class="section-header">
+            <h2 class="section-title">Cast &amp; Persistent Visual Identities</h2>
+            <p class="section-subtitle">
+              Each character portrait anchors permanent facial geometry and distinguishing features across every chapter.
+            </p>
+          </div>
+          <div class="character-grid" id="character-grid">
+            <div class="empty-shimmer">Discovering recurring characters…</div>
+          </div>
+        </div>
+
+        <!-- World, Atmosphere & Key Locations -->
+        <div class="section-block">
+          <div class="section-header">
+            <h2 class="section-title">World &amp; Environmental Context</h2>
+            <p id="ctx-world-overview" class="section-subtitle"></p>
+          </div>
+
+          <div class="style-strip" id="style-strip" hidden>
+            <div class="style-chip">
+              <span class="chip-k">Visual Direction</span>
+              <span class="chip-v" id="style-art"></span>
+            </div>
+            <div class="style-chip">
+              <span class="chip-k">Palette</span>
+              <span class="chip-v" id="style-palette"></span>
+            </div>
+            <div class="style-chip">
+              <span class="chip-k">Lighting Motif</span>
+              <span class="chip-v" id="style-lighting"></span>
+            </div>
+          </div>
+
+          <div class="location-grid" id="location-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- PAGE 3: ILLUSTRATED READER                                       -->
+    <!-- ================================================================ -->
+    <section id="page-reader" class="page" aria-labelledby="reader-book-title" hidden>
+      <!-- Sticky Literary Controls Bar -->
+      <div class="reader-toolbar">
+        <div class="reader-toolbar-inner">
+          <div class="reader-left">
+            <button type="button" class="btn-icon" id="btn-toggle-toc" aria-label="Chapters">
+              ☰ Chapters
+            </button>
+            <div class="reader-book-label">
+              <span id="reader-book-title" class="reader-mini-title"></span>
+              <span id="reader-chapter-indicator" class="reader-mini-chapter"></span>
+            </div>
+          </div>
+
+          <div class="reader-right">
+            <div class="theme-switcher" role="group" aria-label="Reading theme">
+              <button type="button" class="theme-dot theme-ivory active" data-theme-choice="ivory" title="Ivory Paper"></button>
+              <button type="button" class="theme-dot theme-sepia" data-theme-choice="sepia" title="Warm Sepia"></button>
+              <button type="button" class="theme-dot theme-midnight" data-theme-choice="midnight" title="Midnight Ink"></button>
+            </div>
+
+            <div class="font-controls" role="group" aria-label="Font size">
+              <button type="button" class="btn-tiny" id="btn-font-dec" title="Decrease font size">A−</button>
+              <button type="button" class="btn-tiny" id="btn-font-inc" title="Increase font size">A+</button>
+            </div>
+
+            <a class="btn-primary btn-pdf" id="btn-download-pdf" href="#" download>
+              ↓ Download PDF
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle live banner if still illustrating in background -->
+      <div class="reader-live-banner" id="reader-live-banner" hidden>
+        <span class="pulse-dot"></span>
+        <span id="reader-live-text">Illustrations are still arriving in real time…</span>
+      </div>
+
+      <div class="reader-layout">
+        <!-- Chapter Navigation Drawer -->
+        <aside class="toc-drawer" id="toc-drawer" aria-label="Chapter navigation">
+          <div class="toc-header">
+            <h3>Chapters</h3>
+            <button type="button" class="btn-close-toc" id="btn-close-toc" aria-label="Close chapters">✕</button>
+          </div>
+          <ol class="toc-list" id="toc-list"></ol>
+        </aside>
+
+        <!-- Main Book Reading Column -->
+        <article class="reading-canvas" id="reading-canvas">
+          <header class="chapter-header">
+            <p class="chapter-kicker" id="chapter-kicker"></p>
+            <h1 class="chapter-heading" id="chapter-heading"></h1>
+            <div class="chapter-rule"></div>
+          </header>
+
+          <div class="chapter-body" id="chapter-body"></div>
+
+          <footer class="chapter-pager">
+            <button type="button" class="btn-ghost" id="btn-prev-chapter">← Previous Chapter</button>
+            <span class="pager-status" id="pager-status"></span>
+            <button type="button" class="btn-primary" id="btn-next-chapter">Next Chapter →</button>
+          </footer>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cinematic Illustration Lightbox -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Expanded illustration">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">✕</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
